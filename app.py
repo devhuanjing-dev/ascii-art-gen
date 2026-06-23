@@ -77,8 +77,8 @@ def render(stdscr, text, font_idx, color_idx):
     stdscr.refresh()
 
 
-def save_art(text, font):
-    font_name = FONTS[font % len(FONTS)]
+def save_art(text, font_idx):
+    font_name = FONTS[font_idx % len(FONTS)]
     art = pyfiglet.figlet_format(text, font=font_name)
     filename = f"art_{text[:10].replace(' ', '_')}.txt"
     with open(filename, "w") as f:
